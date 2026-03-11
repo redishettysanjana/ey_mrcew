@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ATM Machine</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .atm {
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .menu button {
+      margin: 8px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 6px;
+      background-color: #007bff;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .menu button:hover {
+      background-color: #0056b3;
+    }
+    #output {
+      margin-top: 20px;
+      padding: 12px;
+      background: #f9f9f9;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      min-height: 50px;
+      text-align: left;
+      font-size: 14px;
+    }
+    input {
+      padding: 8px;
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      width: 80%;
+    }
+  </style>
+</head>
+<body>
+  <div class="atm">
+    <h2>ATM Machine</h2>
+    <div class="menu">
+      <button onclick="handleChoice('1')">Check Balance</button>
+      <button onclick="handleChoice('2')">Deposit</button>
+      <button onclick="handleChoice('3')">Withdraw</button>
+      <button onclick="handleChoice('4')">Exit</button>
+    </div>
+    <div id="inputArea"></div>
+    <div id="output">Welcome! Choose an option above.</div>
+  </div>
+
+  <script>
+    let balance = 1000;
+    let choice;
+
+    function handleChoice(c) {
+      choice = c;
+      switch (choice) {
+        case "1":
+          logMessage("Your balance is: $" + balance);
+          break;
+
+        case "2":
+          showInput("Enter deposit amount:", depositMoney);
+          break;
+
+        case "3":
+          showInput("Enter withdraw amount:", withdrawMoney);
+          break;
+
+        case "4":
+          logMessage("Session ended. Final balance: $" + balance);
+          disableMenu();
+          break;
+
+        default:
+          logMessage("Invalid choice.");
+      }
+    }
+
+    function showInput(label, callback) {
+      const inputArea = document.getElementById("inputArea");
+      inputArea.innerHTML = `
+        <p>${label}</p>
+        <input type="number" id="amount" placeholder="Amount">
+        <button onclick="(${callback.name})()">Submit</button>
+      `;
+    }
+
+    function depositMoney() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      if (!isNaN(amount) && amount > 0) {
+        balance += amount;
+        logMessage("Deposited $" + amount);
+      } else {
+        logMessage("Invalid deposit amount.");
+      }
+      document.getElementById("inputArea").innerHTML = "";
+    }
+
+    function withdrawMoney() {
+      const amount = parseFloat(document.getElementById("amount").value);
+      if (!isNaN(amount) && amount > 0) {
+        if (amount <= balance) {
+          balance -= amount;
+          logMessage("Withdrew $" + amount);
+        } else {
+          logMessage("Insufficient funds!");
+        }
+      } else {
+        logMessage("Invalid withdraw amount.");
+      }
+      document.getElementById("inputArea").innerHTML = "";
+    }
+
+    function logMessage(msg) {
+      const output = document.getElementById("output");
+      output.innerHTML += "<br>" + msg;
+    }
+
+    function disableMenu() {
+      document.querySelectorAll(".menu button").forEach(btn => btn.disabled = true);
+    }
+  </script>
+</body>
+</html>

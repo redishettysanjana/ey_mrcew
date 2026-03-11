@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<body>
+    <pre>
+        <h1>CALCULATOR</h1>
+        ENTER first number:
+        <input type="number" id="num1">
+        ENTER second number:
+        <input type="number" id="num2">
+        <button onclick="add()">add</button><br>
+        <button onclick="sutract()">subtract</button><br>
+        <button onclick="multiply()">multiply</button><br>
+        <button onclick="divide()">divide</button>
+        <p id="result"></p>
+    </pre>
+    <script>
+        function add(){
+            var num1=document.getElementById("num1");
+            var num2=document.getElementById("num2");
+            var result=Number(num1.value)+Number(num2.value);
+            document.getElementById("result").innerHTML="RESULT= "+result
+        }
+        function sutract(){
+            var num1=document.getElementById("num1");
+            var num2=document.getElementById("num2");
+            var result=Number(num1.value)-Number(num2.value);
+            document.getElementById("result").innerHTML="RESULT= "+result
+        }
+        function multiply(){
+            var num1=document.getElementById("num1");
+            var num2=document.getElementById("num2");
+            var result=Number(num1.value)*Number(num2.value);
+            document.getElementById("result").innerHTML="RESULT= "+result
+        }
+        function divide(){
+            var num1=document.getElementById("num1");
+            var num2=document.getElementById("num2");
+            var result=Number(num1.value)/Number(num2.value);
+            document.getElementById("result").innerHTML="RESULT= "+result
+        }
+    </script>
+</body>
+</html>
